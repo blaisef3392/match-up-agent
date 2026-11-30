@@ -1,2 +1,124 @@
-# match-up-agent
-A match making application for organizing games with customizable rules and easy to manage user interface
+# Match Up Agent
+
+Coordination workspace for building **Match Up**, an application for organizing games with customizable rules and a manageable user interface.
+
+This repository holds the Markdown instructions that guide coding assistants through backend implementation, frontend integration, and manual verification. Application source code belongs to separate repositories under `apps/`.
+
+## Repository layout
+
+```text
+match-up-agent/
+├── AGENTS.md                         # Lead coordination and delegation instructions
+├── .agents/
+│   ├── roles/
+│   │   ├── api.md                    # Backend implementation
+│   │   ├── web-1.md                  # Frontend implementation
+│   │   └── qa-end-to-end.md          # Manual feature verification
+│   └── skills/
+│       ├── sanity-check/SKILL.md
+│       └── architecture-validation/SKILL.md
+├── apps/                             # Local application repositories; Git-ignored
+│   ├── match-up-api/
+│   └── match-up-portal/
+└── match-up.code-workspace            # Optional VS Code workspace
+```
+
+## Getting started
+
+1. Clone this repository and open its root as your coding assistant’s project.
+2. Place the backend repository at `apps/match-up-api/` and the frontend repository at `apps/match-up-portal/`. These applications are not included when cloning this coordination repository.
+3. Use a coding assistant with subagent support, shell access, and permission to work in both application directories. Ensure it loads `AGENTS.md`, or explicitly ask it to read that file before starting.
+4. Start a new conversation and describe the task, expected behavior, and any constraints.
+
+If an application is empty, specify its technology stack when requesting implementation. Otherwise, the lead uses existing project configuration or asks for the missing stack decision before bootstrapping.
+
+To open all three folders together in VS Code, run from this repository:
+
+```bash
+code match-up.code-workspace
+```
+
+The workspace file is optional; it organizes editor folders. Keep the coding assistant’s working directory rooted in `match-up-agent` so the lead can read the coordination instructions.
+
+## How task delegation works
+
+The main conversation acts as the **Lead Orchestrator**, following [AGENTS.md](AGENTS.md). For application features and bug fixes, it reads the appropriate Markdown role and passes its instructions to a generic subagent.
+
+| Role | Responsibility | Instructions |
+| --- | --- | --- |
+| Lead Orchestrator | Define acceptance criteria, assign work, coordinate handoffs, and summarize evidence | [AGENTS.md](AGENTS.md) |
+| `api` | Implement backend behavior and automated checks; provide the API contract | [API role](.agents/roles/api.md) |
+| `web-1` | Implement the frontend against the API contract and run frontend checks | [Frontend role](.agents/roles/web-1.md) |
+| `qa-end-to-end` | Exercise the running feature and report observed results and reproducible defects | [QA role](.agents/roles/qa-end-to-end.md) |
+
+A typical feature follows this sequence:
+
+1. The lead establishes acceptance criteria and checks project readiness.
+2. The API subagent implements required backend changes and returns routes, payloads, responses, and status codes.
+3. The frontend subagent integrates the interface using that contract.
+4. QA verifies the running feature. The lead routes defects to the responsible specialist and requests retesting after fixes.
+5. The lead reports changes by application, acceptance coverage, verification results, and remaining blockers.
+
+Only relevant specialists are used. Independent work may run in parallel; integration work waits for its prerequisites. Questions and small coordination-file edits stay with the main agent.
+
+The role files are ordinary Markdown instructions that the lead reads explicitly before delegation. If subagent tools are unavailable, the lead reports that limitation.
+
+## Example task
+
+Submit a request like this to your coding assistant:
+
+```text
+Implement game creation.
+
+Acceptance criteria:
+- A user can enter a game name, maximum player count, and configurable rules.
+- Invalid input displays a useful validation message.
+- A successfully created game appears in the game list.
+
+Use the existing application stacks. If either project has no established
+stack, ask me before bootstrapping it.
+
+Delegate implementation and verification using the API, frontend, and QA
+Markdown roles. Report the changes, checks performed, and any blockers.
+```
+
+Include relevant constraints such as existing behavior to preserve, design requirements, and API compatibility. For a bug, provide reproduction steps and expected versus actual behavior.
+
+Submitting a task starts the workflow in that conversation. Creating a GitHub issue or editing a task file does not automatically start agents.
+
+## Shared workflows
+
+- [Sanity check](.agents/skills/sanity-check/SKILL.md) establishes acceptance criteria and maps them to implementation and verification evidence.
+- [Architecture validation](.agents/skills/architecture-validation/SKILL.md) checks module ownership, dependency direction, and structural maintainability.
+
+Update role responsibilities in `.agents/roles/`, shared workflows in `.agents/skills/`, and routing rules in `AGENTS.md`. Start a new conversation after changing project instructions.
+
+## Verification
+
+Implementation agents run the application's configured checks, such as type checking, linting, and automated tests. Missing commands are reported as unavailable.
+
+Manual QA requires running applications, browser tools, and any necessary access or test data. Missing prerequisites are reported as blocked. Code inspection and automated checks do not count as completed manual scenarios.
+
+Startup and test commands belong in each application's documentation; this coordination repository does not define a shared application runtime or test command.
+
+## Working with Git
+
+The parent `.gitignore` excludes `apps/*`. Commit coordination instructions in this repository and application changes in their own repositories.
+
+Inspect changes separately:
+
+```bash
+git status
+git -C apps/match-up-api status
+git -C apps/match-up-portal status
+```
+
+Each application needs its own Git repository and remote. The VS Code workspace does not combine their Git histories, and a commit or push from this repository does not include their source code.
+
+## Formats and tool compatibility
+
+- [AGENTS.md](https://agents.md/) is an open format for project instructions. Automatic loading depends on the assistant.
+- Skills follow the [Agent Skills specification](https://agentskills.io/specification). This repository stores them in `.agents/skills/`; discovery locations vary by tool, so the instructions also reference their paths explicitly.
+- `.agents/roles/` is a repository convention for specialist instructions, not a standard agent registration directory.
+
+The Markdown content can be reused across compatible assistants. Running the full workflow additionally requires subagent delegation, filesystem and shell tools, and browser tools for manual UI verification. An open instruction format does not guarantee that every assistant provides those capabilities.
