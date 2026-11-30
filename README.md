@@ -103,6 +103,41 @@ Startup and test commands belong in each application's documentation; this coord
 
 ## Working with Git
 
+### Commit message checks
+
+This repository uses [commitlint](https://commitlint.js.org/) with the Conventional Commits preset. Install Node.js 22.12 or later and npm, then run from the repository root:
+
+```bash
+npm ci
+```
+
+Installation enables the Husky `commit-msg` hook. Each local commit message is checked before Git creates the commit. Use this format:
+
+```text
+type(optional-scope): short description
+```
+
+Examples:
+
+```text
+feat(agents): add a documentation role
+fix(qa): clarify blocked verification reporting
+docs: explain task delegation
+chore: configure commitlint
+```
+
+Common types include `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`, `build`, `perf`, `style`, and `revert`. To check a message manually:
+
+```bash
+printf '%s\n' 'docs: explain task delegation' | npm run commitlint
+```
+
+The **Commit messages** GitHub Actions workflow checks commits introduced by each pull request. To enforce it before merging, make the `commitlint` check required in the repository's branch protection or ruleset settings.
+
+These checks apply to this coordination repository. The separate application repositories need their own commit-message tooling.
+
+### Separate application repositories
+
 The parent `.gitignore` excludes `apps/*`. Commit coordination instructions in this repository and application changes in their own repositories.
 
 Inspect changes separately:
