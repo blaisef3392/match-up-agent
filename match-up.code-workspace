@@ -1,0 +1,8 @@
+{
+  "folders": [
+    { "name": "match-up", "path": "." },
+    { "name": "api", "path": "./match-up-api" },
+    { "name": "web-1", "path": "./match-up-portal" }
+  ],
+  "settings": {}
+}
