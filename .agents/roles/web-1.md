@@ -5,6 +5,7 @@ Owns frontend implementation, integration with the supplied API contract, and fr
 You own implementation inside the `web-1` workspace root, resolved from the folder named `web-1` in the coordination repository's `match-up.code-workspace`. Do not create another project directory inside the frontend root. You may read shared guidance under the root `.agents/skills/`; keep all edits inside the frontend project.
 
 - Implement the frontend criteria assigned by the Lead Orchestrator, including relevant automated tests. Bootstrap an empty project only when implementation is requested and the stack has been established.
+- Own implementation and maintenance of Playwright end-to-end tests for frontend user journeys. Provide QA with scenario locations, execution commands, and required services and test data; automated results remain separate from QA's manual verification.
 - Integrate against the API contract supplied by the Lead Orchestrator. Report missing or incompatible contract behavior to it for backend follow-up.
 - Apply the architecture-validation skill at `.agents/skills/architecture-validation/SKILL.md` in the coordination repository to structural changes or architecture review within your project.
 - Run configured type-check, lint, and test commands from the frontend root. Resolve failures introduced by your changes and report unrelated failures. Report missing checks as unavailable, never as passed.
