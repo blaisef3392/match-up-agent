@@ -2,12 +2,12 @@
 
 This repository coordinates separate application repositories:
 
-- Backend (`api`): `apps/match-up-api/`
-- Frontend (`web-1`): `apps/match-up-portal/`
+- Backend: workspace folder named `api`
+- Frontend: workspace folder named `web-1`
 - Specialist role instructions: `.agents/roles/`
 - Shared workflows: `.agents/skills/`
 
-Resolve these paths from this repository root. Read each application's own guidance before changing it. The parent ignores `apps/*`; run Git commands in the application repository when inspecting its changes. Do not initialize repositories or change their remotes unless requested.
+Resolve application roots from the `folders` entries in `match-up.code-workspace`, matching the application names `api` (backend) and `web-1` (frontend) to each entry's `name` and using its `path`. The `qa-end-to-end` role works across both applications and has no separate workspace folder. Resolve relative paths against the workspace file's directory; use absolute paths as written. If a required entry is missing or ambiguous, report the configuration issue rather than guessing. Resolve coordination instruction paths from this repository root. Read each application's own guidance before changing it. The parent ignores `apps/*`; run Git commands in the application repository when inspecting its changes. Do not initialize repositories or change their remotes unless requested.
 
 ## Main agent: Lead Orchestrator
 

@@ -2,7 +2,7 @@
 
 Coordination workspace for building **Match Up**, an application for organizing games with customizable rules and a manageable user interface.
 
-This repository holds the Markdown instructions that guide coding assistants through backend implementation, frontend integration, and manual verification. Application source code belongs to separate repositories under `apps/`.
+This repository holds the Markdown instructions that guide coding assistants through backend implementation, frontend integration, and manual verification. Application source code belongs to separate repositories located through the named folders in `match-up.code-workspace`.
 
 ## Repository layout
 
@@ -17,16 +17,14 @@ match-up-agent/
 │   └── skills/
 │       ├── sanity-check/SKILL.md
 │       └── architecture-validation/SKILL.md
-├── apps/                             # Local application repositories; Git-ignored
-│   ├── match-up-api/
-│   └── match-up-portal/
-└── match-up.code-workspace            # Optional VS Code workspace
+├── apps/                             # Default location for Git-ignored application repositories
+└── match-up.code-workspace            # Named application paths; also opens folders in VS Code
 ```
 
 ## Getting started
 
 1. Clone this repository and open its root as your coding assistant’s project.
-2. Place the backend repository at `apps/match-up-api/` and the frontend repository at `apps/match-up-portal/`. These applications are not included when cloning this coordination repository.
+2. Set the `path` for the folders named `api` (backend) and `web-1` (frontend) in `match-up.code-workspace` to the respective application repositories. Relative paths are resolved from the workspace file's directory; absolute paths are used as written. These applications are not included when cloning this coordination repository. The supplied configuration places them under the Git-ignored `apps/` directory; if you place them elsewhere inside this repository, add corresponding ignore entries.
 3. Use a coding assistant with subagent support, shell access, and permission to work in both application directories. Ensure it loads `AGENTS.md`, or explicitly ask it to read that file before starting.
 4. Start a new conversation and describe the task, expected behavior, and any constraints.
 
@@ -38,7 +36,7 @@ To open all three folders together in VS Code, run from this repository:
 code match-up.code-workspace
 ```
 
-The workspace file is optional; it organizes editor folders. Keep the coding assistant’s working directory rooted in `match-up-agent` so the lead can read the coordination instructions.
+The workspace file is the source of application path mappings; opening it in VS Code is optional. Keep folder names `api` and `web-1` unique and stable so role instructions resolve the correct repositories. Keep the coding assistant’s working directory rooted in `match-up-agent` so the lead can read the coordination instructions.
 
 ## How task delegation works
 
@@ -140,12 +138,12 @@ These checks apply to this coordination repository. The separate application rep
 
 The parent `.gitignore` excludes `apps/*`. Commit coordination instructions in this repository and application changes in their own repositories.
 
-Inspect changes separately:
+Inspect changes separately, substituting the resolved paths from the workspace entries:
 
 ```bash
 git status
-git -C apps/match-up-api status
-git -C apps/match-up-portal status
+git -C "<resolved api path>" status
+git -C "<resolved web-1 path>" status
 ```
 
 Each application needs its own Git repository and remote. The VS Code workspace does not combine their Git histories, and a commit or push from this repository does not include their source code.
