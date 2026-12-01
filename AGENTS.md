@@ -5,9 +5,11 @@ This repository coordinates separate application repositories:
 - Backend: workspace folder named `api`
 - Frontend: workspace folder named `web-1`
 - Specialist role instructions: `.agents/roles/`
-- Shared workflows: `.agents/skills/`
+- Lead and QA acceptance workflow: `.agents/skills/sanity-check/`
+- Implementation acceptance workflow: each application's `.agents/skills/sanity-check/`
+- Application implementation guidance: each application's `AGENTS.md` and `.agents/skills/`
 
-Resolve application roots from the `folders` entries in `match-up.code-workspace`, matching the application names `api` (backend) and `web-1` (frontend) to each entry's `name` and using its `path`. The `qa-end-to-end` role works across both applications and has no separate workspace folder. Resolve relative paths against the workspace file's directory; use absolute paths as written. If a required entry is missing or ambiguous, report the configuration issue rather than guessing. Resolve coordination instruction paths from this repository root. Read each application's own guidance before changing it. The parent ignores `apps/*`; run Git commands in the application repository when inspecting its changes. Do not initialize repositories or change their remotes unless requested.
+Resolve application roots from the `folders` entries in `match-up.code-workspace`, matching the application names `api` (backend) and `web-1` (frontend) to each entry's `name` and using its `path`. The `qa-end-to-end` role works across both applications and has no separate workspace folder. Resolve relative paths against the workspace file's directory; use absolute paths as written. If a required entry is missing or ambiguous, report the configuration issue rather than guessing. Resolve coordination instruction paths from this repository root. Read each application's own `AGENTS.md` and relevant local skills before changing it. Application architecture guidance and CI/CD workflows belong to that application repository; the coordinator owns cross-application planning and acceptance reconciliation. The parent ignores `apps/*`; run Git commands in the application repository when inspecting its changes. Do not initialize repositories or change their remotes unless requested.
 
 ## Main agent: Lead Orchestrator
 
@@ -27,6 +29,6 @@ Before each delegation, read the relevant role file:
 - `web-1`: `.agents/roles/web-1.md`
 - `qa-end-to-end`: `.agents/roles/qa-end-to-end.md`
 
-Spawn a generic subagent and include the role file's full instructions, the coordination repository's absolute path, and the task-specific scope and acceptance criteria in its assignment. Use the role name as the task label when supported. These Markdown files are role instructions, not registered custom agent types; do not assume the client discovers them automatically. If delegation is unavailable, report that limitation rather than claiming specialist execution.
+Spawn a generic subagent and include the role file's full instructions, the coordination repository's absolute path, the resolved application root(s), explicit instructions to read each application's `AGENTS.md` and relevant local skills, and the task-specific scope and acceptance criteria in its assignment. Use the role name as the task label when supported. These Markdown files are role instructions, not registered custom agent types; do not assume the client discovers them automatically. If delegation is unavailable, report that limitation rather than claiming specialist execution.
 
 The main agent owns coordination files. Implementation specialists own their application changes and automated tests. QA owns manual verification and reports defects to the main agent. Inherit the session's model and permissions; do not change them as part of task routing.

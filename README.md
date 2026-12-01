@@ -15,28 +15,28 @@ match-up-agent/
 │   │   ├── web-1.md                  # Frontend implementation
 │   │   └── qa-end-to-end.md          # Manual feature verification
 │   └── skills/
-│       ├── sanity-check/SKILL.md
-│       └── architecture-validation/SKILL.md
+│       └── sanity-check/SKILL.md
 ├── apps/                             # Default location for Git-ignored application repositories
 └── match-up.code-workspace            # Named application paths; also opens folders in VS Code
 ```
 
 ## Getting started
 
-1. Clone this repository and open its root as your coding assistant’s project.
+1. Clone this repository and open its root for cross-application coordination. Open each application repository in its own VS Code window for direct implementation work.
 2. Set the `path` for the folders named `api` (backend) and `web-1` (frontend) in `match-up.code-workspace` to the respective application repositories. Relative paths are resolved from the workspace file's directory; absolute paths are used as written. These applications are not included when cloning this coordination repository. The supplied configuration places them under the Git-ignored `apps/` directory; if you place them elsewhere inside this repository, add corresponding ignore entries.
 3. Use a coding assistant with subagent support, shell access, and permission to work in both application directories. Ensure it loads `AGENTS.md`, or explicitly ask it to read that file before starting.
 4. Start a new conversation and describe the task, expected behavior, and any constraints.
 
 If an application is empty, specify its technology stack when requesting implementation. Otherwise, the lead uses existing project configuration or asks for the missing stack decision before bootstrapping.
 
-To open all three folders together in VS Code, run from this repository:
+For separate application windows, run these commands with the paths resolved from the workspace entries:
 
 ```bash
-code match-up.code-workspace
+code --new-window "<resolved api path>"
+code --new-window "<resolved web-1 path>"
 ```
 
-The workspace file is the source of application path mappings; opening it in VS Code is optional. Keep folder names `api` and `web-1` unique and stable so role instructions resolve the correct repositories. Keep the coding assistant’s working directory rooted in `match-up-agent` so the lead can read the coordination instructions.
+The workspace file is the source of application path mappings; opening it in VS Code is optional. Keep folder names `api` and `web-1` unique and stable so role instructions resolve the correct repositories. Start coordination sessions in this repository and direct implementation sessions in the relevant application root. Each application uses its own `AGENTS.md` and `.agents/skills/` without depending on the parent workspace file. Separate windows do not provide an automatic agent handoff; coordinated assignments must explicitly supply the scope, contract, and relevant guidance.
 
 ## How task delegation works
 
@@ -86,16 +86,20 @@ Submitting a task starts the workflow in that conversation. Creating a GitHub is
 
 ## Shared workflows
 
-- [Sanity check](.agents/skills/sanity-check/SKILL.md) establishes acceptance criteria and maps them to implementation and verification evidence.
-- [Architecture validation](.agents/skills/architecture-validation/SKILL.md) checks module ownership, dependency direction, and structural maintainability.
+- [Sanity check](.agents/skills/sanity-check/SKILL.md) provides role-aware acceptance tracking for the lead and QA. Each application carries a self-contained copy at `.agents/skills/sanity-check/SKILL.md` for implementation and direct work. Delegated agents preserve the lead's criteria; direct application sessions establish their own checklist from the request. Keep the common workflow consistent when updating these copies.
+- Each application owns `.agents/skills/architecture-validation/SKILL.md` and `references/structure.md` beneath that skill. Resolve the application through the workspace mapping for delegated work; direct application sessions use their own repository root.
+- Application `AGENTS.md` files define local implementation, acceptance, verification, and delivery expectations. The lead explicitly directs specialists to read them and their local skills.
+- Keep architecture guidelines authoritative in the owning application. Common SOLID criteria are intentionally included in each local skill so both repositories remain self-contained.
 
-Update role responsibilities in `.agents/roles/`, shared workflows in `.agents/skills/`, and routing rules in `AGENTS.md`. Start a new conversation after changing project instructions.
+Update coordinator roles in `.agents/roles/`, cross-application workflows in `.agents/skills/`, and routing rules in `AGENTS.md`. Update application-specific skills and instructions in their owning repositories. Start a new conversation after changing project instructions.
 
 ## Verification
 
 Implementation agents run the application's configured checks, such as type checking, linting, and automated tests. Missing commands are reported as unavailable.
 
 Manual QA requires running applications, browser tools, and any necessary access or test data. Missing prerequisites are reported as blocked. Code inspection and automated checks do not count as completed manual scenarios.
+
+Each application owns its `.github/workflows/` CI/CD implementation and verification scripts. The coordinator pipeline checks only coordination-repository changes. Skills guide agents; CI enforcement comes from executable checks.
 
 Startup and test commands belong in each application's documentation; this coordination repository does not define a shared application runtime or test command.
 
@@ -151,7 +155,7 @@ Each application needs its own Git repository and remote. The VS Code workspace 
 ## Formats and tool compatibility
 
 - [AGENTS.md](https://agents.md/) is an open format for project instructions. Automatic loading depends on the assistant.
-- Skills follow the [Agent Skills specification](https://agentskills.io/specification). This repository stores them in `.agents/skills/`; discovery locations vary by tool, so the instructions also reference their paths explicitly.
+- Skills follow the [Agent Skills specification](https://agentskills.io/specification). The coordinator and application repositories store their respective skills in `.agents/skills/`; discovery locations vary by tool, so the instructions also reference their paths explicitly.
 - `.agents/roles/` is a repository convention for specialist instructions, not a standard agent registration directory.
 
 The Markdown content can be reused across compatible assistants. Running the full workflow additionally requires subagent delegation, filesystem and shell tools, and browser tools for manual UI verification. An open instruction format does not guarantee that every assistant provides those capabilities.
