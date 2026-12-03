@@ -11,6 +11,7 @@ match-up-agent/
 ├── AGENTS.md                         # Lead coordination and delegation instructions
 ├── .agents/
 │   ├── roles/
+│   │   ├── task-manager.md           # Story decomposition and delivery planning
 │   │   ├── api.md                    # Backend implementation
 │   │   ├── web-1.md                  # Frontend implementation
 │   │   └── qa-end-to-end.md          # Manual feature verification
@@ -45,13 +46,14 @@ The main conversation acts as the **Lead Orchestrator**, following [AGENTS.md](A
 | Role | Responsibility | Instructions |
 | --- | --- | --- |
 | Lead Orchestrator | Define acceptance criteria, assign work, coordinate handoffs, and summarize evidence | [AGENTS.md](AGENTS.md) |
+| `task-manager` | Break large or risky stories into reviewable chunks and propose delivery order and verification | [Task Manager role](.agents/roles/task-manager.md) |
 | `api` | Implement backend behavior and automated checks; provide the API contract | [API role](.agents/roles/api.md) |
 | `web-1` | Implement the frontend against the API contract and run frontend checks | [Frontend role](.agents/roles/web-1.md) |
 | `qa-end-to-end` | Exercise the running feature and report observed results and reproducible defects | [QA role](.agents/roles/qa-end-to-end.md) |
 
 A typical feature follows this sequence:
 
-1. The lead establishes acceptance criteria and checks project readiness.
+1. The lead establishes acceptance criteria and checks project readiness. For large or risky stories, the Task Manager proposes reviewable chunks before the lead assigns implementation. The plan links each chunk to acceptance criteria, owners, dependencies, and verification. Use those identifiers in implementation and QA handoffs and in PR descriptions where applicable.
 2. The API subagent implements required backend changes and returns routes, payloads, responses, and status codes.
 3. The frontend subagent integrates the interface using that contract.
 4. QA verifies the running feature. The lead routes defects to the responsible specialist and requests retesting after fixes.
